@@ -28,13 +28,6 @@ fun List<Shot>.moveAll(area : Area) : List<Shot> {
     return this.map {it.move()}.filter { it.isInBounds(area) }  //coloca todos os tiros a movimentar ao usar o .move e com o filter coloca retira todos os tiros que passaram dos limites, deixando só os que estão na tela
 }
 
-//Função que cria os tiros dos aliens numa posição x aleatória e com uma velocidade aleatória
-fun createAlienShot(area: Area) : Shot {
-    val x = (0..<area.width).random() //posição x aleatoria da tela, vai desde o incio ao fim do x do Canvas
-    val y = -SHOT_HEIGHT   //os tiros dos aliens começam sempre no topo da tela, como é menos a altura do tamanho do tiro os tiors vao deslizar para baixo mais naturalmente inves de só aparecerem repentinamente na tela
-    val vy = ALIEN_SHOT_MIN_SPEED..ALIEN_SHOT_MAX_SPEED   //a velociade vai entre 1 a 4 pixeis
-    return Shot(pos = Position(x,y) ,vel = Velocity(0, vy.random()), width = SHOT_WIDTH, height = SHOT_HEIGHT, color = RED)
-}
 
 
 

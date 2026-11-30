@@ -20,21 +20,19 @@ fun Canvas.drawShip(s: SpaceShip) {     //s de ship
 //versão com CoerceIn
 fun SpaceShip.boundary(mouseX: Int, maxWidth: Int): SpaceShip {    //maxWidth = 700
     val maxX = maxWidth - this.width                //o valor máximo que a nave pode ir até não passar do ecrã é o maximo do Canvas menos o seu tamanho
-    return this.copy(pos = Position(mouseX.coerceIn(0,maxX),this.pos.y))   //o coerceIn faz com que se o valor for menor que o minimo(0) retorna o minimo, faz o mesmo para o maximo(maxX) ou retorna o valor em si ; como só é para modificar a pos usar copy pois tudo o resto é igual
+    return copy(pos = Position(mouseX.coerceIn(0,maxX),this.pos.y))   //o coerceIn faz com que se o valor for menor que o minimo(0) retorna o minimo, faz o mesmo para o maximo(maxX) ou retorna o valor em si ; como só é para modificar a pos usar copy pois tudo o resto é igual
 }
 
 //Função que faz a nave disparar, verifica também se realmente pode disparar
 fun SpaceShip.fire() : SpaceShip  {
     //tiro na posição da nave, como o tiro aparece sempre em cima do canhao amarelo que está no meio da nave, o tiro tem que aparecer na metade da posição x da nave e em cima do canhao amarelo
-    val shipShot = Shot(pos = Position(pos.x + this.width / 2,pos.y - CANNON_HEIGHT - SHOT_HEIGHT)  ,vel = Velocity(0, -SHIP_SHOT_SPEED), width = SHOT_WIDTH, height = SHOT_HEIGHT, color = WHITE)
-    return if (shots.isEmpty() )  //se a lista de tiros está vazia, pode-se criar um tiro
+    val shipShot = Shot(pos = Position(pos.x + this.width / 2,pos.y - CANNON_HEIGHT - SHOT_HEIGHT), vel = Velocity(0, -SHIP_SHOT_SPEED), width = SHOT_WIDTH, height = SHOT_HEIGHT, color = WHITE)
+    return if (shots.isEmpty())  //se a lista de tiros está vazia, pode-se criar um tiro
         copy(shots = shots + shipShot)  //returnar uma copia da nave com um tiro adicionado na lista de tiros
-    else   //se a lista de tiros não estiver vazia, significa que está um tiro em jogo então não se pode disparar, por isso retorna a nave sem mudaças
-        this
+    else this //se a lista de tiros não estiver vazia, significa que está um tiro em jogo então não se pode disparar, por isso retorna a nave sem mudaças
 }
 
 //Função que coloca todas as função de logica de movimento e retirar dos limites, na lista de tiros da nave para ela poder disparar corretamente
 fun SpaceShip.moveShots(area: Area): SpaceShip {
-    return this.copy(shots = shots.moveAll(area))
+    return copy(shots = shots.moveAll(area))
 }
-

@@ -11,11 +11,13 @@ fun collision(posA: Position, widthA: Int, heightA: Int,
 }
 
 //Função auxiliar que verifica se houve colisão entre o tiro do alien a nave em si
-fun Shot.hitShip(ship: SpaceShip): Boolean {
-    return (collision(pos,width,height,ship.pos,ship.width,ship.height))
-}
+fun Shot.hitShip(ship: SpaceShip): Boolean = (collision(pos,width,height,ship.pos,ship.width,ship.height))
 
 //Função auxiliar que verifica se houve colisão entre o tiro da nave e os tiros dos aliens
-fun Shot.hitShot(other: Shot): Boolean {
-    return (collision(pos,width,height,other.pos,other.width,other.height))
+fun Shot.hitShot(other: Shot): Boolean = (collision(pos,width,height,other.pos,other.width,other.height))
+
+fun Shot.hitAlien(alien: Alien): Boolean {
+    return (collision(pos,width,height,alien.pos,alien.width, alien.height))
 }
+
+fun Invaders.reachShip(ship: SpaceShip): Boolean = list.any{ it.pos.y + ALIEN_HEIGHT >= ship.pos.y }
