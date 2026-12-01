@@ -20,4 +20,5 @@ fun Shot.hitAlien(alien: Alien): Boolean {
     return (collision(pos,width,height,alien.pos,alien.width, alien.height))
 }
 
+
 fun Invaders.reachShip(ship: SpaceShip): Boolean = list.any{ it.pos.y + ALIEN_HEIGHT >= ship.pos.y }

@@ -1,7 +1,19 @@
 //Ficheiro que contém toda a lógica dos aliens como um grupo(lista)
 import pt.isel.canvas.*
 
+const val ROW = 11 // cada linha de aliens tẽm 11 aliens individuais
+
+
 data class Invaders(val list: List<Alien>, val dx: Int)   //data class de a lista de todos os aliens também tem a direção dos aliens
+
+/*
+fun Canvas.drawInvaders(a: Alien): Invaders {
+    for (x in 0..<ROW) {
+
+    }
+
+}
+ */
 
 fun Invaders.willHitEdge(area: Area): Boolean  {
     val collideLeft = list.any {it.pos.x + dx < 0 }                      //verifica se um dos aliens tocou no canto esquerdo, tem que se verificar se a sua posição mais o seu movimento para esquerda vai tocar no canto
